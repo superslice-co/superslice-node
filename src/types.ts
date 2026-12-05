@@ -198,6 +198,17 @@ export interface Slicer {
   mode: "off" | "latest" | "pick";
   engine_releases: string[];
   default_engine_release: string | null;
+  /** Pick mode: the app versions chosen and how each tracks presets. */
+  versions: SlicerVersion[];
+  [key: string]: unknown;
+}
+
+export interface SlicerVersion {
+  app_version: string;
+  /** "latest", or the preset version this app version stays on. */
+  presets: string;
+  /** The release it resolves to now, or null if none is available. */
+  engine_release: string | null;
   [key: string]: unknown;
 }
 
@@ -208,17 +219,21 @@ export interface SlicerList {
 
 export type SlicerUpdate =
   | { mode: "off" | "latest" }
-  | { mode: "pick"; engine_releases: string[] };
+  | { mode: "pick"; versions: { app_version: string; presets?: string }[] };
 
 export interface Engine {
   id: string;
   slicer: SlicerName;
   version: string;
   profiles: string;
-  status: "active" | "deprecated";
+  status: "active" | "deprecated" | "retired";
   supports: { types: string[]; [key: string]: unknown };
   released_at: string | null;
+  /** When this app version came out. Releases sort by it, newest first. */
+  app_released_at: string | null;
   retires_at: string | null;
+  /** The vendor's change notes for this release. */
+  notes: string | null;
   [key: string]: unknown;
 }
 

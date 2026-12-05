@@ -79,7 +79,21 @@ const filaments = await client.engines.filaments(release, printer);
 const plates = await client.engines.plateTypes(release, printer);
 ```
 
-Your organisation may allow only some releases. `client.slicers.list()` shows which, and the default a request without `engine_release` runs on.
+Your organisation may allow only some releases. `client.slicers.list()` shows which, and the default a request without `engine_release` runs on. `engine_release` also accepts a bare app version such as `"02.09.02.62"`.
+
+To pin app versions, pick them and say how each tracks presets:
+
+```ts
+await client.slicers.update("bambu-studio", {
+  mode: "pick",
+  versions: [
+    { app_version: "02.09.01.70", presets: "latest" },
+    { app_version: "02.08.00.67", presets: "02.08.00.60" },
+  ],
+});
+```
+
+`client.engines.list({ status: "all" })` also returns retired releases, with their dates and the vendor's change notes.
 
 ## Idempotency
 
@@ -169,7 +183,7 @@ Without a key the constructor throws. `slices.wait` takes `{ interval, timeout }
 - `engines.list()`, `engines.printers(release)`, `engines.processes(release, printer)`, `engines.filaments(release, printer)`, `engines.plateTypes(release, printer)`
 - `presets.create(file, slicer?)`, `presets.list()`, `presets.get(id)`, `presets.update(id, { name })`, `presets.delete(id)`
 - `pricing.get()`, `pricing.set(rules)`, `pricing.delete()`
-- `slicers.list()`, `slicers.update(slicer, { mode, engine_releases? })`
+- `slicers.list()`, `slicers.update(slicer, { mode, versions? })`
 - `webhooks.verify(secret, header, rawBody, { toleranceSeconds? })`, `webhooks.unwrap(...)`
 
 Money is always an integer in minor units (`total_minor`), never a float. Response objects keep any fields the API adds later.

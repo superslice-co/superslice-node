@@ -14,8 +14,10 @@ jobs:
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
-      - name: Tag matches package.json version
-        run: test "${GITHUB_REF_NAME#v}" = "$(node -p 'require("./package.json").version')"
+      - name: Tag matches package.json and VERSION
+        run: |
+          test "${GITHUB_REF_NAME#v}" = "$(node -p 'require("./package.json").version')"
+          grep -q "VERSION = \"${GITHUB_REF_NAME#v}\"" src/client.ts
       - run: npm ci
       - run: npm run typecheck
       - run: npm test

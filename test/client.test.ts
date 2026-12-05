@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import Superslice, {
   AuthenticationError, ConflictError, ConnectionError, InvalidRequestError, NotFoundError, PermissionError,
-  PlanLimitError, RateLimitError, ServerError, SignatureVerificationError, SupersliceError, TimeoutError,
+  PlanLimitError, RateLimitError, ServerError, SignatureVerificationError, SupersliceError, TimeoutError, VERSION,
 } from "../src/index.js";
 import { mockServer, problem, type Reply } from "./mock.js";
 
@@ -42,7 +42,13 @@ describe("client", () => {
     const { client, seen } = await setup([{ json: { data: [] } }]);
     await client.engines.list();
     expect(seen[0].headers.authorization).toBe("Bearer sk_test");
-    expect(seen[0].headers["user-agent"]).toBe("superslice-node/0.1.0");
+    expect(seen[0].headers["user-agent"]).toBe(`superslice-node/${VERSION}`);
+  });
+
+  it("asks for retired releases with status=all", async () => {
+    const { client, seen } = await setup([{ json: { data: [] } }]);
+    await client.engines.list({ status: "all" });
+    expect(seen[0].url).toContain("/v1/engines?status=all");
   });
 
   it("url-encodes a release with @ and +", async () => {
@@ -69,7 +75,7 @@ describe("client", () => {
     await client.pricing.set({ enabled: true, currency: "USD", minimum: "5", lines: [] });
     await client.pricing.delete();
     await client.slicers.list();
-    await client.slicers.update("prusa-slicer", { mode: "pick", engine_releases: ["a"] });
+    await client.slicers.update("prusa-slicer", { mode: "pick", versions: [{ app_version: "2.9.1", presets: "latest" }] });
     expect(seen.map((r) => `${r.method} ${r.url}`)).toEqual([
       "GET /v1/engines/r/filaments?printer=p",
       "GET /v1/engines/r/plate-types?printer=p",

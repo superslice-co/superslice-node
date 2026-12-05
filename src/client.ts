@@ -7,7 +7,7 @@ import type {
 } from "./types.js";
 import { Webhooks } from "./webhooks.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = "1.1.0";
 
 export interface SupersliceOptions {
   /** Defaults to the SUPERSLICE_API_KEY environment variable. */
@@ -254,8 +254,9 @@ class Models {
 
 class Engines {
   constructor(private readonly c: Superslice) {}
-  list(): Promise<EngineList> {
-    return this.c.request("GET", "/v1/engines");
+  /** Pass { status: "all" } to include retired releases. */
+  list(params: { status?: "all" } = {}): Promise<EngineList> {
+    return this.c.request("GET", "/v1/engines", { query: params });
   }
   printers(release: string): Promise<PrinterList> {
     return this.c.request("GET", `/v1/engines/${enc(release)}/printers`);
