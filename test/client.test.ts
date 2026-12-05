@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import Superslice, {
   AuthenticationError, ConflictError, ConnectionError, InvalidRequestError, NotFoundError, PermissionError,
-  PlanLimitError, RateLimitError, ServerError, SignatureVerificationError, SupersliceError, TimeoutError, VERSION,
+  PlanLimitError, RateLimitError, RetiredError, ServerError, SignatureVerificationError, SupersliceError, TimeoutError, VERSION,
 } from "../src/index.js";
 import { mockServer, problem, type Reply } from "./mock.js";
 
@@ -157,6 +157,7 @@ describe("errors", () => {
     [403, "forbidden", PermissionError],
     [404, "not_found", NotFoundError],
     [409, "idempotency_conflict", ConflictError],
+    [410, "engine_release_retired", RetiredError],
     [413, "model_too_large", InvalidRequestError],
     [429, "rate_limited", RateLimitError],
     [500, "internal_error", ServerError],

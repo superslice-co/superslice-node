@@ -118,6 +118,7 @@ Every API error extends `SupersliceError` and carries `status`, `code`, `title`,
 | `RateLimitError` | 429 |
 | `InvalidRequestError` | 400, 413 |
 | `PlanLimitError` | 402 |
+| `RetiredError` | 410: the slicer version is retired |
 | `ServerError` | 5xx |
 | `ConnectionError`, `TimeoutError` | the request got no answer |
 

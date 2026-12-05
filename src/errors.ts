@@ -34,6 +34,8 @@ export class RateLimitError extends SupersliceError {}
 export class InvalidRequestError extends SupersliceError {}
 /** 402: a plan limit was reached. */
 export class PlanLimitError extends SupersliceError {}
+/** 410: the slicer version named, or every version the organisation picked, has retired. Pick a newer version. */
+export class RetiredError extends SupersliceError {}
 export class ServerError extends SupersliceError {}
 /** The request never got an answer (DNS, refused, reset). */
 export class ConnectionError extends SupersliceError {}
@@ -55,6 +57,7 @@ export function errorFromResponse(status: number, body: unknown, retryAfter: num
   if (status === 429) return new RateLimitError(message, init);
   if (status === 400 || status === 413) return new InvalidRequestError(message, init);
   if (status === 402) return new PlanLimitError(message, init);
+  if (status === 410) return new RetiredError(message, init);
   if (status >= 500) return new ServerError(message, init);
   return new SupersliceError(message, init);
 }
