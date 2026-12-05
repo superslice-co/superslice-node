@@ -26,10 +26,8 @@ It is written in TypeScript, ships ESM and CommonJS builds with types, needs Nod
 The package is not yet published to npm. Until it is, install it from GitHub:
 
 ```bash
-npm install github:superslice-co/superslice-node
+npm install @superslice-co/node
 ```
-
-Once it is on npm: `npm install @superslice-co/node`.
 
 ## Quickstart
 
