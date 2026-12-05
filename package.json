@@ -1,5 +1,5 @@
 {
-  "name": "@superslice/node",
+  "name": "@superslice-co/node",
   "version": "0.1.0",
   "description": "Official Node.js and TypeScript library for the Superslice API",
   "license": "MIT",

@@ -29,12 +29,12 @@ The package is not yet published to npm. Until it is, install it from GitHub:
 npm install github:superslice-co/superslice-node
 ```
 
-Once it is on npm: `npm install @superslice/node`.
+Once it is on npm: `npm install @superslice-co/node`.
 
 ## Quickstart
 
 ```ts
-import Superslice from "@superslice/node";
+import Superslice from "@superslice-co/node";
 
 const client = new Superslice({ apiKey: process.env.SUPERSLICE_API_KEY });
 
@@ -66,7 +66,7 @@ await client.slices.create({ ...settings, model: { id: "mdl_..." } });
 await client.slices.create({ ...settings, model: { source_url: "https://example.com/a.stl" } });
 ```
 
-With CommonJS: `const { Superslice } = require("@superslice/node");`
+With CommonJS: `const { Superslice } = require("@superslice-co/node");`
 
 ## Catalogue lookup
 
@@ -112,7 +112,7 @@ Every API error extends `SupersliceError` and carries `status`, `code`, `title`,
 | `ConnectionError`, `TimeoutError` | the request got no answer |
 
 ```ts
-import { NotFoundError, InvalidRequestError } from "@superslice/node";
+import { NotFoundError, InvalidRequestError } from "@superslice-co/node";
 
 try {
   await client.slices.get("job_missing");
