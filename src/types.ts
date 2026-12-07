@@ -151,15 +151,24 @@ export interface PresetList {
   [key: string]: unknown;
 }
 
+/**
+ * A different amount for a line when a slice matches it: a preset (filament, machine or process), supports on or off,
+ * a setting the slice changed, or a metadata value it was sent with. The first matching variation wins.
+ */
 export interface PricingVariation {
-  kind: "filament" | "machine";
-  slicer: SlicerName;
+  kind: "filament" | "machine" | "process" | "supports" | "setting" | "metadata";
   amount: string;
+  /** Preset and setting variations only. */
+  slicer?: SlicerName;
   /** A built-in or your own preset's name. */
   preset?: string;
   /** Your own preset's id; stays matched when the preset is renamed. */
   preset_id?: string | null;
   preset_status?: PresetStatus | null;
+  /** Setting variations: the setting, such as sparse_infill_density. Metadata variations: the metadata key, such as colour. */
+  key?: string;
+  /** Supports variations: "on" or "off". Setting and metadata variations: the value that matches. */
+  value?: string;
   [key: string]: unknown;
 }
 

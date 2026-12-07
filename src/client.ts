@@ -7,7 +7,7 @@ import type {
 } from "./types.js";
 import { Webhooks } from "./webhooks.js";
 
-export const VERSION = "1.1.1";
+export const VERSION = "1.1.2";
 
 export interface SupersliceOptions {
   /** Defaults to the SUPERSLICE_API_KEY environment variable. */
