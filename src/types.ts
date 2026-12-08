@@ -20,6 +20,10 @@ export interface SliceSettings {
   /** 3MF only: use the preset's process settings, the file's own, or both as two paired slices. */
   model_settings?: "preset" | "model" | "both";
   plate_type?: string;
+  /** The model's size in percent, 10 to 1000; 100 is as uploaded. Not on creality-print. */
+  scale?: number;
+  /** Let the slicer turn the model to print best. bambu-studio and elegoo-slicer only. */
+  orient?: boolean;
   supports?: { enabled?: boolean; type?: string; build_plate_only?: boolean };
   overrides?: Record<string, string>;
   callback_url?: string;
@@ -92,6 +96,9 @@ export interface Slice {
   engine: { release: string; slicer: SlicerName; version: string; profiles: string; [key: string]: unknown };
   preset: { printer: string; process: string; filament: string; plate: string | null; [key: string]: unknown };
   overrides: Record<string, string>;
+  /** null when sliced as uploaded. */
+  scale: number | null;
+  orient: boolean;
   result: SliceResult | null;
   error: { code: string; message: string; [key: string]: unknown } | null;
   /** From the organisation's pricing rules when the slice succeeded; null without rules. */
