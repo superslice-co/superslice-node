@@ -100,10 +100,10 @@ await client.slicers.update("bambu-studio", {
 Pass an idempotency key so a repeated request returns the same slice instead of creating a second one:
 
 ```ts
-await client.slices.create(params, { idempotencyKey: `order-${orderId}` });
+await client.slices.create(params, { idempotencyKey: `${orderId}-${lineItemId}` });
 ```
 
-The same idempotency key with different settings throws `ConflictError` (`idempotency_conflict`).
+Use one key per quote request, such as the order id plus the line item id, or a UUID you save with the line. A second file in the same order, or a shopper who changes the file or settings, needs a new key. The same key with a different file or settings throws `ConflictError` (`idempotency_conflict`).
 
 ## Errors
 

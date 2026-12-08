@@ -275,7 +275,7 @@ class Engines {
 class Presets {
   constructor(private readonly c: Superslice) {}
 
-  /** Upload a preset file (.json, .zip, .bbscfg, .bbsflmt or .ini). `slicer` is needed except for .ini. */
+  /** Upload a preset file (.json, .zip, .bbscfg, .bbsflmt, .elegoo_printer, .elegoo_filament or .ini). `slicer` is needed except for .ini. */
   create(file: FileInput, slicer?: SlicerName, options: { filename?: string } = {}): Promise<PresetList> {
     return this.c.request("POST", "/v1/presets", {
       form: async () => {
