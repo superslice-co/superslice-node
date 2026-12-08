@@ -79,9 +79,9 @@ const filaments = await client.engines.filaments(release, printer);
 const plates = await client.engines.plateTypes(release, printer);
 ```
 
-Your organisation may allow only some releases. `client.slicers.list()` shows which, and the default a request without `engine_release` runs on. `engine_release` also accepts a bare app version such as `"02.09.02.62"`.
+Your organisation may allow only some releases. `client.slicers.list()` shows which, and the default a request without `engine_release` runs on. `engine_release` also accepts a bare slicer version such as `"02.09.02.62"`.
 
-To pin app versions, pick them and say how each tracks presets:
+To choose slicer versions, list them and give each a preset version, or `latest` to follow new ones:
 
 ```ts
 await client.slicers.update("bambu-studio", {
@@ -103,7 +103,7 @@ Pass an idempotency key so a repeated request returns the same slice instead of 
 await client.slices.create(params, { idempotencyKey: `order-${orderId}` });
 ```
 
-The same key with different settings throws `ConflictError` (`idempotency_conflict`).
+The same idempotency key with different settings throws `ConflictError` (`idempotency_conflict`).
 
 ## Errors
 
@@ -140,7 +140,9 @@ On 429 the client waits for `Retry-After` seconds (1 s if absent). On 5xx and ne
 
 `POST /v1/slices` is retried only when you pass an idempotency key, because a retry without one could slice twice. GET, PUT, PATCH and DELETE are retried freely.
 
-## Webhooks
+## Callbacks
+
+The library calls them webhooks, so the code is in `client.webhooks`.
 
 Verify the `Superslice-Signature` header against the raw request body, before parsing JSON. `verify` returns the parsed event or throws `SignatureVerificationError`. It accepts a timestamp within 5 minutes by default.
 
@@ -150,7 +152,7 @@ import express from "express";
 app.post("/superslice", express.raw({ type: "application/json" }), (req, res) => {
   try {
     const event = client.webhooks.verify(
-      process.env.SUPERSLICE_WEBHOOK_SECRET!,
+      process.env.SUPERSLICE_SIGNING_SECRET!,
       req.header("superslice-signature"),
       req.body, // Buffer
     );
