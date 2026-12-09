@@ -7,7 +7,7 @@ import type {
 } from "./types.js";
 import { Webhooks } from "./webhooks.js";
 
-export const VERSION = "1.1.3";
+export const VERSION = "1.1.4";
 
 export interface SupersliceOptions {
   /** Defaults to the SUPERSLICE_API_KEY environment variable. */
@@ -275,7 +275,7 @@ class Engines {
 class Presets {
   constructor(private readonly c: Superslice) {}
 
-  /** Upload a preset file (.json, .zip, .bbscfg, .bbsflmt, .elegoo_printer, .elegoo_filament or .ini). `slicer` is needed except for .ini. */
+  /** Upload a preset file (.json, .zip, .bbscfg, .bbsflmt, .elegoo_printer, .elegoo_filament, .orca_printer, .orca_filament or .ini). `slicer` is needed except for .ini. */
   create(file: FileInput, slicer?: SlicerName, options: { filename?: string } = {}): Promise<PresetList> {
     return this.c.request("POST", "/v1/presets", {
       form: async () => {

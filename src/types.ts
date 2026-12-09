@@ -1,7 +1,7 @@
 // Shapes from the Superslice OpenAPI spec. Every response type carries an index
 // signature so fields the API adds later do not break parsing.
 
-export type SlicerName = "bambu-studio" | "creality-print" | "elegoo-slicer" | "prusa-slicer";
+export type SlicerName = "bambu-studio" | "creality-print" | "elegoo-slicer" | "orca-slicer" | "prusa-slicer";
 export type SliceStatus = "awaiting_model" | "queued" | "processing" | "succeeded" | "failed";
 export type PresetStatus = "validating" | "ready" | "failed";
 export type PriceBasis = "gram" | "hour" | "order" | "percent";
@@ -22,7 +22,7 @@ export interface SliceSettings {
   plate_type?: string;
   /** The model's size in percent, 10 to 1000; 100 is as uploaded. Not on creality-print. */
   scale?: number;
-  /** Let the slicer turn the model to print best. bambu-studio and elegoo-slicer only. */
+  /** Let the slicer turn the model to print best. bambu-studio, elegoo-slicer and orca-slicer only. */
   orient?: boolean;
   supports?: { enabled?: boolean; type?: string; build_plate_only?: boolean };
   overrides?: Record<string, string>;
@@ -260,6 +260,7 @@ export interface EngineList {
 
 export interface Printer {
   name: string;
+  vendor: string;
   printer_model: string | null;
   plate_types: string[] | null;
   default_process: string | null;
